@@ -48,6 +48,7 @@ services:
         class: Symfony\Component\RateLimiter\Storage\CacheStorage
         arguments: ['@cache.rate_limiter']
 
+    # Autowire the clock on Shopware versions that require it; older 6.7 versions do not accept it.
     extension_mesh.publisher_rate_limiter.registry:
         class: Shopware\Core\Framework\RateLimiter\RateLimiterFactory
         arguments:
@@ -59,7 +60,6 @@ services:
                 interval: '1 minute'
             $storage: '@extension_mesh.publisher_rate_limiter.storage'
             $systemConfigService: '@Shopware\Core\System\SystemConfig\SystemConfigService'
-            $clock: '@Psr\Clock\ClockInterface'
             $lockFactory: '@lock.factory'
 
     extension_mesh.publisher_rate_limiter.artifact:
@@ -73,7 +73,6 @@ services:
                 interval: '1 minute'
             $storage: '@extension_mesh.publisher_rate_limiter.storage'
             $systemConfigService: '@Shopware\Core\System\SystemConfig\SystemConfigService'
-            $clock: '@Psr\Clock\ClockInterface'
             $lockFactory: '@lock.factory'
 
     ExtensionMesh\Shopware\Service\PublisherRequestLimiter:
