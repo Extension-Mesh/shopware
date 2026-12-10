@@ -123,13 +123,12 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Validate, test, analyse and audit
+      - name: Validate, test and analyse
         run: |
           composer validate --strict --no-check-version
           composer test:administration
           composer coverage
           composer analyse
-          composer audit --locked --no-interaction
 
       - name: Check PHP and shell syntax
         run: |

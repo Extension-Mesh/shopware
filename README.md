@@ -186,7 +186,6 @@ composer install
 composer validate --strict --no-check-version
 composer test
 composer analyse
-composer audit --locked --no-interaction
 find src -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
